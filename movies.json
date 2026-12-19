@@ -1,13 +1,13 @@
 [
   {
-    "id": "sample-heaven-is-real",
-    "title": "Heaven Is Real",
+    "id": "heaven-is-real-part-1",
+    "title": "Heaven Is Real - Part 1",
     "category": "Christian Drama",
     "year": 2026,
-    "addedAt": "2026-12-19T08:00:00Z",
+    "addedAt": "2026-12-19T10:00:00Z",
     "featured": true,
-    "description": "Replace this sample description with your movie synopsis.",
-    "poster": "https://ik.imagekit.io/YOUR_IMAGEKIT_ID/KingdomCinema/posters/heaven-is-real.jpg",
-    "video": "https://ik.imagekit.io/YOUR_IMAGEKIT_ID/KingdomCinema/movies/heaven-is-real.mp4"
+    "description": "Watch Part 1 of Heaven Is Real, a Christian drama.",
+    "poster": "https://ik.imagekit.io/4b4augfdp/KingdomCinema/Posters/file_000000005e508211a4f41aae96153532.png",
+    "video": "https://ik.imagekit.io/4b4augfdp/KingdomCinema/Movies/2026-12-03-185329157.mp4"
   }
 ]
