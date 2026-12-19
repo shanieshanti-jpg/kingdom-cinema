@@ -1,0 +1,13 @@
+[
+  {
+    "id": "sample-heaven-is-real",
+    "title": "Heaven Is Real",
+    "category": "Christian Drama",
+    "year": 2026,
+    "addedAt": "2026-12-19T08:00:00Z",
+    "featured": true,
+    "description": "Replace this sample description with your movie synopsis.",
+    "poster": "https://ik.imagekit.io/YOUR_IMAGEKIT_ID/KingdomCinema/posters/heaven-is-real.jpg",
+    "video": "https://ik.imagekit.io/YOUR_IMAGEKIT_ID/KingdomCinema/movies/heaven-is-real.mp4"
+  }
+]

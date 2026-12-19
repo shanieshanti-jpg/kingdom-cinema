@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Kingdom Cinema — free movies, faith stories and African cinema.">
+  <title>Kingdom Cinema</title>
+  <style>
+    :root{--bg:#101014;--panel:#1b1b22;--muted:#a9a9b4;--text:#f8f8fb;--accent:#e7b84b;--line:#30303a}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(16,16,20,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px max(16px,env(safe-area-inset-right)) 13px max(16px,env(safe-area-inset-left))}
+    .toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1200px;margin:auto}
+    .brand{font-weight:900;letter-spacing:.04em;font-size:clamp(19px,4vw,27px);white-space:nowrap}
+    .brand span{color:var(--accent)}
+    .search{width:min(48vw,360px);background:#25252d;border:1px solid #393943;border-radius:999px;color:white;padding:10px 15px;outline:none}
+    .search:focus{border-color:var(--accent)}
+    main{max-width:1200px;margin:auto;padding:18px 16px 80px}
+    .hero{min-height:270px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:end;background:linear-gradient(90deg,#17171d 0%,rgba(20,20,25,.85) 42%,rgba(20,20,25,.1) 100%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 70%),#30303a;margin-bottom:27px}
+    .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.65}
+    .hero-copy{position:relative;z-index:1;padding:25px;max-width:650px}
+    .eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+    h1{font-size:clamp(26px,5vw,46px);line-height:1.05;margin:8px 0}
+    .hero p{color:#e1e1e5;max-width:520px;margin:8px 0 17px}
+    .primary{background:var(--accent);color:#17130a;border:0;border-radius:7px;padding:11px 17px;font-weight:850}
+    .section{margin:25px 0}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    h2{font-size:19px;margin:0}
+    .subtle{color:var(--muted);font-size:12px}
+    .chips{display:flex;gap:8px;overflow:auto;padding:2px 0 8px;scrollbar-width:thin}
+    .chip{white-space:nowrap;border:1px solid var(--line);background:#202027;color:#eee;border-radius:999px;padding:8px 13px}
+    .chip.active{background:var(--accent);border-color:var(--accent);color:#17130a;font-weight:800}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .card{background:var(--panel);border:1px solid #292932;border-radius:11px;overflow:hidden;min-width:0}
+    .poster-wrap{position:relative;background:#292932;aspect-ratio:2/3}
+    .poster{width:100%;height:100%;object-fit:cover;display:block}
+    .tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.78);padding:4px 7px;border-radius:5px;font-size:10px;font-weight:800}
+    .card-body{padding:10px}
+    .card h3{font-size:14px;margin:0 0 4px;overflow-wrap:anywhere}
+    .meta{font-size:11px;color:var(--muted);margin-bottom:9px}
+    .watch{width:100%;border:0;border-radius:6px;background:#34343e;color:white;padding:9px;font-weight:750}
+    .watch:hover{background:var(--accent);color:#17130a}
+    .progress{height:4px;background:#3b3b45;margin-top:8px;border-radius:5px;overflow:hidden}
+    .progress span{display:block;height:100%;background:var(--accent)}
+    .empty{padding:24px;text-align:center;border:1px dashed #444450;border-radius:10px;color:var(--muted)}
+    .hidden{display:none!important}
+    .modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.96);display:flex;flex-direction:column;padding:12px;overflow:auto}
+    .modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0 12px}
+    .close{background:#292932;color:white;border:1px solid #484852;border-radius:7px;padding:9px 13px}
+    video{width:100%;max-height:72vh;background:#000;border-radius:8px}
+    .player-info{max-width:900px;width:100%;margin:12px auto}
+    .player-info h2{margin-bottom:5px}
+    footer{text-align:center;color:#777783;font-size:11px;padding:22px}
+    @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{min-height:350px}}
+    @media(min-width:950px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero{min-height:410px}}
+    @media(max-width:420px){.toprow{flex-wrap:wrap}.search{width:100%;order:2}.hero{min-height:250px}.hero-copy{padding:18px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="toprow">
+      <div class="brand">KINGDOM <span>CINEMA</span></div>
+      <input id="search" class="search" type="search" placeholder="Search movies…" aria-label="Search movies">
+    </div>
+  </header>
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Featured selection</div>
+        <h1 id="heroTitle">Stories that inspire</h1>
+        <p id="heroDescription">Discover free movies, faith stories and African cinema.</p>
+        <button id="heroPlay" class="primary" type="button">▶ Watch featured</button>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>Browse categories</h2><span class="subtle" id="count"></span></div>
+      <div id="categories" class="chips"></div>
+    </section>
+    <section id="continueSection" class="section hidden">
+      <div class="section-head"><h2>Continue watching</h2><span class="subtle">Saved on this device</span></div>
+      <div id="continueGrid" class="grid"></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>Recently added</h2><span class="subtle">Newest first</span></div>
+      <div id="recentGrid" class="grid"></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2 id="allHeading">Explore movies</h2></div>
+      <div id="movieGrid" class="grid"></div>
+      <div id="noResults" class="empty hidden">No movies match your search.</div>
+    </section>
+  </main>
+  <div id="playerModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Movie player">
+    <div class="modal-top">
+      <strong id="playerBrand">KINGDOM CINEMA</strong>
+      <button id="closePlayer" class="close" type="button">✕ Close</button>
+    </div>
+    <video id="video" controls playsinline preload="metadata"></video>
+    <div class="player-info">
+      <h2 id="playingTitle"></h2>
+      <div id="playingMeta" class="subtle"></div>
+      <p id="playingDescription"></p>
+    </div>
+  </div>
+  <footer>Kingdom Cinema · Free movies for everyone · Only watch content you have permission to share.</footer>
+
+<script>
+(() => {
+  "use strict";
+  const CATALOGUE_URL = "./movies.json";
+  const STORAGE_KEY = "kingdomCinemaProgress_v1";
+  let movies = [];
+  let activeCategory = "All";
+  let currentMovie = null;
+  let saveTimer = null;
+  const $ = id => document.getElementById(id);
+
+  function safeText(value, fallback="") {
+    return typeof value === "string" ? value : fallback;
+  }
+  function validMovie(m) {
+    return m && typeof m.id === "string" && typeof m.title === "string" &&
+      typeof m.video === "string" && /^https:\/\/.+\.mp4(?:\?.*)?$/i.test(m.video) &&
+      typeof m.poster === "string" && /^https:\/\//i.test(m.poster);
+  }
+  async function loadCatalogue() {
+    try {
+      const response = await fetch(CATALOGUE_URL + "?v=" + Date.now(), {cache:"no-store"});
+      if (!response.ok) throw new Error("Catalogue request failed");
+      const raw = await response.json();
+      movies = Array.isArray(raw) ? raw.filter(validMovie) : [];
+      render();
+    } catch (err) {
+      $("movieGrid").innerHTML = '<div class="empty">The movie catalogue could not be loaded. Please try again later.</div>';
+      console.error(err);
+    }
+  }
+  function progressStore() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch (_) { return {}; }
+  }
+  function saveProgress(movie, time, duration) {
+    if (!movie || !Number.isFinite(duration) || duration <= 0) return;
+    const store = progressStore();
+    if (time >= duration - 20) delete store[movie.id];
+    else store[movie.id] = {time, duration, updated:Date.now()};
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+  }
+  function categories() {
+    const names = ["All", ...new Set(movies.map(m => safeText(m.category,"Other")).filter(Boolean))];
+    $("categories").replaceChildren();
+    names.forEach(name => {
+      const b = document.createElement("button");
+      b.className = "chip" + (name === activeCategory ? " active" : "");
+      b.textContent = name;
+      b.type = "button";
+      b.addEventListener("click", () => {activeCategory=name; categories(); renderMovieGrid();});
+      $("categories").appendChild(b);
+    });
+  }
+  function card(movie, showProgress=false) {
+    const article = document.createElement("article"); article.className="card";
+    const wrap=document.createElement("div"); wrap.className="poster-wrap";
+    const img=document.createElement("img"); img.className="poster"; img.loading="lazy";
+    img.src=movie.poster; img.alt=safeText(movie.title,"Movie poster");
+    img.onerror=()=>{img.removeAttribute("src");img.alt="Poster unavailable";};
+    wrap.appendChild(img);
+    if (movie.featured) {const tag=document.createElement("span");tag.className="tag";tag.textContent="FEATURED";wrap.appendChild(tag);}
+    const body=document.createElement("div");body.className="card-body";
+    const title=document.createElement("h3");title.textContent=movie.title;
+    const meta=document.createElement("div");meta.className="meta";
+    meta.textContent=[movie.year,movie.category].filter(Boolean).join(" · ");
+    const button=document.createElement("button");button.className="watch";button.type="button";button.textContent="▶ Watch now";
+    button.addEventListener("click",()=>openMovie(movie));
+    body.append(title,meta,button);
+    if(showProgress) {
+      const p=progressStore()[movie.id];
+      if(p && p.duration) {const bar=document.createElement("div");bar.className="progress";const fill=document.createElement("span");fill.style.width=Math.max(0,Math.min(100,p.time/p.duration*100))+"%";bar.appendChild(fill);body.appendChild(bar);}
+    }
+    article.append(wrap,body);return article;
+  }
+  function fillGrid(id, list, showProgress=false) {
+    const target=$(id);target.replaceChildren();
+    list.forEach(m=>target.appendChild(card(m,showProgress)));
+  }
+  function renderMovieGrid() {
+    const q=$("search").value.trim().toLowerCase();
+    const list=movies.filter(m=>(activeCategory==="All"||m.category===activeCategory) &&
+      (m.title.toLowerCase().includes(q)||safeText(m.description).toLowerCase().includes(q)));
+    fillGrid("movieGrid",list);
+    $("noResults").classList.toggle("hidden",list.length!==0);
+    $("allHeading").textContent=activeCategory==="All"?"Explore movies":activeCategory;
+    $("count").textContent=movies.length+" titles";
+  }
+  function render() {
+    categories();
+    const sorted=[...movies].sort((a,b)=>(Date.parse(b.addedAt)||0)-(Date.parse(a.addedAt)||0));
+    const featured=movies.find(m=>m.featured) || sorted[0];
+    if(featured) {
+      $("heroTitle").textContent=featured.title;
+      $("heroDescription").textContent=safeText(featured.description,"Enjoy this featured movie on Kingdom Cinema.");
+      $("hero").style.backgroundImage="linear-gradient(90deg,#17171d 0%,rgba(20,20,25,.78) 45%,rgba(20,20,25,.15) 100%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 70%),url('"+featured.poster.replace(/['()\\]/g,"")+"')";
+      $("heroPlay").onclick=()=>openMovie(featured);
+    }
+    fillGrid("recentGrid",sorted.slice(0,10));
+    const store=progressStore();
+    const continuing=Object.keys(store).map(id=>movies.find(m=>m.id===id)).filter(Boolean)
+      .sort((a,b)=>(store[b.id]?.updated||0)-(store[a.id]?.updated||0));
+    $("continueSection").classList.toggle("hidden",continuing.length===0);
+    fillGrid("continueGrid",continuing,true);
+    renderMovieGrid();
+  }
+  function openMovie(movie) {
+    currentMovie=movie;
+    $("playingTitle").textContent=movie.title;
+    $("playingMeta").textContent=[movie.year,movie.category].filter(Boolean).join(" · ");
+    $("playingDescription").textContent=safeText(movie.description);
+    const video=$("video");
+    const saved=progressStore()[movie.id];
+    video.src=movie.video;
+    $("playerModal").classList.remove("hidden");
+    if(saved && saved.time>10) video.addEventListener("loadedmetadata",function restore(){video.currentTime=Math.min(saved.time,Math.max(0,video.duration-5));video.removeEventListener("loadedmetadata",restore);},{once:true});
+    video.play().catch(()=>{});
+  }
+  function closeMovie() {
+    const v=$("video");
+    if(currentMovie && Number.isFinite(v.duration)) saveProgress(currentMovie,v.currentTime,v.duration);
+    v.pause();v.removeAttribute("src");v.load();
+    $("playerModal").classList.add("hidden");currentMovie=null;
+  }
+  $("search").addEventListener("input",renderMovieGrid);
+  $("closePlayer").addEventListener("click",closeMovie);
+  $("video").addEventListener("timeupdate",()=>{
+    if(!currentMovie || !Number.isFinite($("video").duration)) return;
+    if(!saveTimer || Date.now()-saveTimer>5000) {saveProgress(currentMovie,$("video").currentTime,$("video").duration);saveTimer=Date.now();}
+  });
+  $("video").addEventListener("ended",()=>{if(currentMovie)saveProgress(currentMovie,$("video").duration,$("video").duration);});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("playerModal").classList.contains("hidden"))closeMovie();});
+  loadCatalogue();
+})();
+</script>
+</body>
+</html>
